@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.youlong.shieldpopup"
+    android:versionCode="2"
+    android:versionName="1.1">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="34" />
+    <application android:label="游龙安全护盾" android:allowBackup="false" android:supportsRtl="true">
+        <activity
+            android:name=".PopupActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:launchMode="singleInstance"
+            android:taskAffinity="" />
+    </application>
+</manifest>

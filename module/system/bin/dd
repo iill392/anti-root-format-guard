@@ -1,0 +1,3 @@
+#!/system/bin/sh
+# 游龙安全护盾 - 系统命令包装（危险操作由 guard.sh 判断）
+exec /data/adb/modules/youlong_shield/guard.sh "${0##*/}" "$@"

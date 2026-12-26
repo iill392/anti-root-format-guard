@@ -1,0 +1,6 @@
+id=youlong_shield_temp
+name=游龙防格机模块（临时Root版）
+version=v1.10.11-temp.1
+versionCode=11111
+author=游龙
+description=游龙安全护盾临时Root专用：支持 KernelSU late-load、安装热激活、软重启保留

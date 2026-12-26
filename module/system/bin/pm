@@ -1,0 +1,10 @@
+#!/system/bin/sh
+# 游龙安全护盾 - 应用卸载/清除拦截（pm）
+# 非 root 调用直接透传原版 pm（避免普通 shell/应用调用 pm 失败）；root 调用才走 guard
+if [ "$(id -u 2>/dev/null)" != "0" ]; then
+  for r in /data/local/tmp/youlong_pm_real /data/local/tmp/youlong/real-pm; do
+    [ -x "$r" ] && exec "$r" "$@"
+  done
+  exit 1
+fi
+exec /data/adb/modules/youlong_shield/guard.sh "${0##*/}" "$@"

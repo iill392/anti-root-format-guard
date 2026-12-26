@@ -1,0 +1,88 @@
+# 游龙安全护盾 v1.4 - 内核级删除/覆盖拦截（SELinux LSM）
+# 只在 SELinux 强制模式生效；permissive 自动跳过。
+# 相比 v1.3：去掉 system_file/vendor_file/product_file/fuse（会挡模块管理、误伤 root 删 sdcard），
+# 去掉 setattr 和目录 write/add_name（会挡 chmod/建文件），只保留“删除/覆盖/改名”这条毁灭线。
+deny su system_data_file dir { remove_name rmdir rename }
+deny su system_data_file file { write append unlink rename }
+deny su app_data_file dir { remove_name rmdir rename }
+deny su app_data_file file { write append unlink rename }
+deny su apk_data_file dir { remove_name rmdir rename }
+deny su apk_data_file file { write append unlink rename }
+deny su media_rw_data_file dir { remove_name rmdir rename }
+deny su media_rw_data_file file { write append unlink rename }
+deny su media_userdir_file dir { remove_name rmdir rename }
+deny su media_userdir_file file { write append unlink rename }
+deny su system_data_root_file dir { remove_name rmdir rename }
+deny su rootfs dir { remove_name rmdir rename }
+deny su block_device blk_file { open read write append }
+
+# v1.7：补齐会变砖的关键分区与用户目录（已在 Android 16 Enforcing AVD 用 magiskpolicy 验证类型存在）
+deny su metadata_file dir { remove_name rmdir rename }
+deny su metadata_file file { write append unlink rename }
+deny su cache_file dir { remove_name rmdir rename }
+deny su cache_file file { write append unlink rename }
+deny su vendor_data_file dir { remove_name rmdir rename }
+deny su vendor_data_file file { write append unlink rename }
+deny su system_userdir_file dir { remove_name rmdir rename }
+deny su system_userdir_file file { write append unlink rename }
+
+# v1.8：凭据/密钥/APEX/OTA/属性/系统数据子类型（全部在 Android 16 AVD 策略中存在并经 magiskpolicy 验证）
+deny su keystore_data_file dir { remove_name rmdir rename }
+deny su keystore_data_file file { write append unlink rename }
+deny su gatekeeper_data_file dir { remove_name rmdir rename }
+deny su gatekeeper_data_file file { write append unlink rename }
+deny su credstore_data_file dir { remove_name rmdir rename }
+deny su credstore_data_file file { write append unlink rename }
+deny su keychain_data_file dir { remove_name rmdir rename }
+deny su keychain_data_file file { write append unlink rename }
+deny su apex_data_file dir { remove_name rmdir rename }
+deny su apex_data_file file { write append unlink rename }
+deny su apex_module_data_file dir { remove_name rmdir rename }
+deny su apex_module_data_file file { write append unlink rename }
+deny su apex_rollback_data_file dir { remove_name rmdir rename }
+deny su apex_rollback_data_file file { write append unlink rename }
+deny su odrefresh_data_file dir { remove_name rmdir rename }
+deny su odrefresh_data_file file { write append unlink rename }
+deny su odsign_data_file dir { remove_name rmdir rename }
+deny su odsign_data_file file { write append unlink rename }
+deny su property_data_file dir { remove_name rmdir rename }
+deny su property_data_file file { write append unlink rename }
+deny su backup_data_file dir { remove_name rmdir rename }
+deny su backup_data_file file { write append unlink rename }
+deny su packages_list_file dir { remove_name rmdir rename }
+deny su packages_list_file file { write append unlink rename }
+deny su radio_data_file dir { remove_name rmdir rename }
+deny su radio_data_file file { write append unlink rename }
+deny su bluetooth_data_file dir { remove_name rmdir rename }
+deny su bluetooth_data_file file { write append unlink rename }
+deny su net_data_file dir { remove_name rmdir rename }
+deny su net_data_file file { write append unlink rename }
+deny su media_data_file dir { remove_name rmdir rename }
+deny su media_data_file file { write append unlink rename }
+deny su install_data_file dir { remove_name rmdir rename }
+deny su install_data_file file { write append unlink rename }
+deny su asec_image_file dir { remove_name rmdir rename }
+deny su asec_image_file file { write append unlink rename }
+deny su drm_data_file dir { remove_name rmdir rename }
+deny su drm_data_file file { write append unlink rename }
+deny su staging_data_file dir { remove_name rmdir rename }
+deny su staging_data_file file { write append unlink rename }
+deny su apk_private_data_file dir { remove_name rmdir rename }
+deny su apk_private_data_file file { write append unlink rename }
+deny su apk_metadata_file dir { remove_name rmdir rename }
+deny su apk_metadata_file file { write append unlink rename }
+deny su ota_data_file dir { remove_name rmdir rename }
+deny su ota_data_file file { write append unlink rename }
+deny su gsi_data_file dir { remove_name rmdir rename }
+deny su gsi_data_file file { write append unlink rename }
+deny su gsi_persistent_data_file dir { remove_name rmdir rename }
+deny su gsi_persistent_data_file file { write append unlink rename }
+deny su dalvikcache_data_file dir { remove_name rmdir rename }
+deny su dalvikcache_data_file file { write append unlink rename }
+
+# 隐私模式：拒绝 su 读取用户数据（应用数据 / 照片 / 媒体）
+deny su app_data_file file { open read }
+deny su system_data_file file { open read }
+deny su media_rw_data_file file { open read }
+deny su media_userdir_file file { open read }
+deny su fuse file { open read }

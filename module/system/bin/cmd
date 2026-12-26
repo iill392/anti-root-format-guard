@@ -1,0 +1,10 @@
+#!/system/bin/sh
+# 游龙安全护盾 - 应用卸载/清除拦截（cmd package）
+# 非 root 调用直接透传原版 cmd；root 调用才走 guard
+if [ "$(id -u 2>/dev/null)" != "0" ]; then
+  for r in /data/local/tmp/youlong_cmd_real /data/local/tmp/youlong/real-cmd; do
+    [ -x "$r" ] && exec "$r" "$@"
+  done
+  exit 1
+fi
+exec /data/adb/modules/youlong_shield/guard.sh "${0##*/}" "$@"

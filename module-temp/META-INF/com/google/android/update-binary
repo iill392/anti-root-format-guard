@@ -1,0 +1,16 @@
+#!/sbin/sh
+# 游龙安全护盾·临时Root版 - recovery 安装入口（管理器安装不会用到，仅兼容 TWRP 等）
+OUTFD=$2
+ZIPFILE=$3
+ui_print() { echo "ui_print $1" >&$OUTFD; echo "ui_print" >&$OUTFD; }
+
+ui_print "- 安装 游龙安全护盾·临时Root版"
+mount /data 2>/dev/null
+MODDIR=/data/adb/modules/youlong_shield_temp
+mkdir -p "$MODDIR" || { ui_print "! 无法写入 /data/adb/modules"; exit 1; }
+unzip -o "$ZIPFILE" -d "$MODDIR" >/dev/null 2>&1 || { ui_print "! 解压失败"; exit 1; }
+chmod 0755 "$MODDIR/customize.sh" "$MODDIR/guard.sh" "$MODDIR/start.sh" 2>/dev/null
+cd "$MODDIR" || exit 1
+MODPATH=$MODDIR
+[ -f ./customize.sh ] && . ./customize.sh
+ui_print "- 安装完成"

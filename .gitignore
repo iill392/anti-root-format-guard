@@ -1,0 +1,29 @@
+# 本地构建产物（发布包放在 dist/ 中单独提交）
+/游龙安全护盾*.zip
+/游龙防格机-*.zip
+/_backup_stage/
+/video_analysis/
+/vt_analysis/
+/__pycache__/
+*.pyc
+
+# 弹窗 APK 构建中间文件
+/popup/classes/
+/popup/dex/
+/popup/unaligned.apk
+/popup/aligned.apk
+
+# 签名私钥/密钥库不进入公开仓库（构建时本地生成或由发布者提供）
+*.keystore
+*.keystore.bak
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+*.bak
+
+# 编辑器/系统杂项
+.DS_Store
+Thumbs.db
+*.log
